@@ -158,6 +158,11 @@ func startServer(
     app.encoder = jsonEncoder
     Logger.shared.debug("JSON encoder configured")
     
+    // Middleware for JSON response decoding
+    let jsonDecoder = JSONDecoder()
+    app.decoder = jsonDecoder
+    Logger.shared.debug("JSON decoder configured")
+
     // Add CORS middleware
     app.middleware.add(
         HBCORSMiddleware(
